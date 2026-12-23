@@ -6,9 +6,6 @@ from functools import lru_cache
 from typing import List, Dict, Any
 
 import numpy as np
-import faiss
-from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer, CrossEncoder
 
 
 @dataclass
@@ -40,6 +37,11 @@ class HybridRetriever:
         candidate_k: int = 30,
         top_k: int = 6,
     ):
+        # Keep scoring and guardrail tests independent of model dependencies.
+        import faiss
+        from rank_bm25 import BM25Okapi
+        from sentence_transformers import SentenceTransformer, CrossEncoder
+
         self.candidate_k = candidate_k
         self.top_k = top_k
 
